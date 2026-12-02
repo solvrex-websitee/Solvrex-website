@@ -45,6 +45,7 @@ export function Footer() {
     ["Services", "/services"],
     ["Careers", "/careers"],
     ["Contact", "/contact"],
+    ["Blog", "/blogs"],
   ] as const;
 
   return (

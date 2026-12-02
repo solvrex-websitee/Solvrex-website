@@ -6,6 +6,7 @@ import { Breadcrumbs } from "./ui/Breadcrumbs";
 import { BulletList } from "./ui/BulletList";
 import { PrimaryLink, ArrowRight } from "./ui/PrimaryLink";
 import { type Article, getArticle } from "../data/resources";
+import { createArticleLinker } from "../lib/articleLinks";
 import { RESOURCE_IMAGES } from "./ResourceGrid/resourceImages";
 
 const styles = `
@@ -505,6 +506,19 @@ const styles = `
     box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45);
   }
 
+  .sx-inline-link {
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .sx-inline-link:hover {
+    color: ${C.blue} !important;
+    text-decoration-color: currentColor !important;
+  }
+  .sx-inline-link:focus-visible {
+    outline: 2px solid ${C.blueLight};
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .holo-card {
       transform: none !important;
@@ -589,6 +603,11 @@ export function ArticlePage({ article }: { article: Article }) {
   const related = article.related
     .map((slug) => getArticle(slug))
     .filter((a): a is Article => Boolean(a));
+  const { linkText } = createArticleLinker({
+    currentPath: `/resources/${article.slug}`,
+    maxPerHref: 2,
+    maxPerSection: 1,
+  });
 
   return (
     <div style={{ backgroundColor: "transparent" }}>
@@ -619,9 +638,14 @@ export function ArticlePage({ article }: { article: Article }) {
               <div key={section.heading} style={{ marginBottom: "40px" }}>
                 <h2 style={{ fontSize: "21px", fontWeight: 600, color: C.text, letterSpacing: "-0.015em", marginBottom: "16px" }}>{section.heading}</h2>
                 {section.paragraphs?.map((p, i) => (
-                  <p key={i} style={{ fontSize: "15.5px", color: C.textBody, lineHeight: 1.75, marginBottom: "14px" }}>{p}</p>
+                  <p key={i} style={{ fontSize: "15.5px", color: C.textBody, lineHeight: 1.75, marginBottom: "14px" }}>{linkText(p, section.heading)}</p>
                 ))}
-                {section.bullets && <BulletList items={section.bullets} />}
+                {section.bullets && (
+                  <BulletList
+                    items={section.bullets}
+                    renderItem={(item) => linkText(item, section.heading)}
+                  />
+                )}
               </div>
             ))}
           </div>

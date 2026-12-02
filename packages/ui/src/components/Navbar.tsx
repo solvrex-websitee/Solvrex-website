@@ -8,6 +8,7 @@ import { siteConfig } from "../lib/site";
 import { SERVICES } from "../data/services";
 import { PRICING_TIERS } from "../lib/pricing";
 import { RESOURCES } from "../data/resources";
+import { BLOGS } from "../data/blogs";
 import { LEVELS } from "../data/roles";
 import { ThemeToggle } from "./ui/ThemeToggle";
 
@@ -21,11 +22,19 @@ interface MegaColumn {
   description?: string;
   items?: MegaItem[];
 }
+interface MegaFeaturedSection {
+  title: string;
+  href: string;
+  description?: string;
+  items: MegaItem[];
+  ctaLabel: string;
+}
 interface MegaMenu {
   key: string;
   label: string;
   basePath: string;
   columns: MegaColumn[];
+  featuredSection?: MegaFeaturedSection;
   footerCta: { label: string; href: string };
   footerNote?: string;
 }
@@ -66,6 +75,16 @@ const MENUS: MegaMenu[] = [
       href: `/resources/${a.slug}`,
       description: a.summary,
     })),
+    featuredSection: {
+      title: "Blogs",
+      href: "/blogs",
+      description: "Articles on AI chatbots, technology consulting, and customer experience.",
+      items: BLOGS.map((b) => ({
+        label: b.title,
+        href: `/blogs/${b.slug}`,
+      })),
+      ctaLabel: "View all blogs",
+    },
     footerCta: { label: "Browse all resources", href: "/resources" },
   },
   {
@@ -92,6 +111,7 @@ const DRAWER_LINKS = [
   { label: "Pricing", href: "/pricing" },
   { label: "Resources", href: "/resources" },
   { label: "Careers", href: "/careers" },
+  { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -163,7 +183,9 @@ export function Navbar() {
         <nav className="sx-desktop-nav">
           {MENUS.map((menu) => {
             const isOpen = openMenu === menu.key;
-            const isActive = pathname.startsWith(menu.basePath);
+            const isActive =
+              pathname.startsWith(menu.basePath) ||
+              (menu.key === "resources" && pathname.startsWith("/blogs"));
             return (
               <Link
                 key={menu.key}
@@ -236,7 +258,12 @@ export function Navbar() {
             borderBottom: `1px solid ${C.border}`, boxShadow: "0 20px 60px rgba(0,0,0,0.7)",
           }}
         >
-          <div className="sx-container" style={{ padding: "40px 48px 44px" }}>
+          <div
+            className="sx-container"
+            style={{
+              padding: activeMenu.featuredSection ? "32px 48px 36px" : "40px 48px 44px",
+            }}
+          >
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(activeMenu.columns.length, 3)}, 1fr)`, gap: "40px" }}>
               {activeMenu.columns.map((col) => (
                 <div key={col.title}>
@@ -271,7 +298,98 @@ export function Navbar() {
               ))}
             </div>
 
-            <div style={{ marginTop: "32px", paddingTop: "22px", borderTop: `1px solid ${C.border}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+            {activeMenu.featuredSection && (
+              <div
+                style={{
+                  marginTop: "28px",
+                  paddingTop: "22px",
+                  borderTop: `1px solid ${C.border}`,
+                  display: "grid",
+                  gridTemplateColumns: "minmax(220px, 1fr) 2fr",
+                  gap: "40px",
+                  alignItems: "start",
+                }}
+              >
+                <div>
+                  <Link
+                    href={activeMenu.featuredSection.href}
+                    className="sx-nav-link"
+                    onClick={() => setOpenMenu(null)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        letterSpacing: "0.04em",
+                        color: C.text,
+                      }}
+                    >
+                      {activeMenu.featuredSection.title}
+                    </span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ color: C.blueLight }}>
+                      <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                  {activeMenu.featuredSection.description && (
+                    <p style={{ fontSize: "12px", color: C.textSubtle, lineHeight: 1.5 }}>
+                      {activeMenu.featuredSection.description}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", marginBottom: "8px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: C.textSubtle }}>
+                      Latest in Blogs
+                    </span>
+                    <Link
+                      href={activeMenu.featuredSection.href}
+                      className="sx-nav-link"
+                      onClick={() => setOpenMenu(null)}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: C.blueLight, fontWeight: 500 }}
+                    >
+                      {activeMenu.featuredSection.ctaLabel}
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                        <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
+                    {activeMenu.featuredSection.items.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href ?? activeMenu.featuredSection!.href}
+                        className="sx-nav-link"
+                        onClick={() => setOpenMenu(null)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "8px",
+                          fontSize: "13.5px",
+                          color: C.textMuted,
+                          padding: "6px 0",
+                          lineHeight: 1.4,
+                          transition: "color 0.12s",
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.color = C.text; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.color = C.textMuted; }}
+                      >
+                        <span style={{ color: C.blueLight }} aria-hidden="true">→</span>
+                        <span>{item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div style={{ marginTop: "28px", paddingTop: "22px", borderTop: `1px solid ${C.border}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
               <p style={{ fontSize: "12px", color: C.textSubtle }}>{activeMenu.footerNote ?? ""}</p>
               <Link href={activeMenu.footerCta.href} className="sx-nav-link" onClick={() => setOpenMenu(null)} style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13px", color: C.blueLight, fontWeight: 500, whiteSpace: "nowrap" }}>
                 {activeMenu.footerCta.label}
