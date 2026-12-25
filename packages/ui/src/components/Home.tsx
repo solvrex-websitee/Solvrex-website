@@ -17,6 +17,7 @@ const styles = `
   .hx-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
   .hx-cardlink:hover .hx-more { text-decoration: underline; }
   .hx-cardlink:focus-visible, .hx-btn:focus-visible { outline: 2px solid ${C.blueLight}; outline-offset: 2px; }
+  .dark .hx-hero-secondary-link, :root[data-theme="dark"] .hx-hero-secondary-link { background: var(--sx-nav-bg); border-radius: 6px; padding: 4px 8px; margin: -4px -8px; }
   @media (max-width: 900px) {
     .hx-grid-4 { grid-template-columns: repeat(2, 1fr); }
     .hx-grid-3 { grid-template-columns: 1fr; }
@@ -78,6 +79,7 @@ export function Home() {
             <PrimaryLink href="/book">Book Consultation<ArrowRight /></PrimaryLink>
             <Link
               href="/services/career-services"
+              className="hx-hero-secondary-link"
               style={{ fontSize: "14px", color: C.textMuted, display: "inline-flex", alignItems: "center", gap: "6px", transition: "color 0.15s" }}
               onMouseEnter={(e) => { e.currentTarget.style.color = C.text; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = C.textMuted; }}

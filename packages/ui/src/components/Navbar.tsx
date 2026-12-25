@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { C } from "../lib/theme";
@@ -101,6 +101,43 @@ export function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [rubber, setRubber] = useState({ x: 0, y: 0, w: 0, h: 0, visible: false, instant: true, dir: "right" as "right" | "left" });
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const positioned = useRef(false);
+
+  const moveRubber = (el: HTMLElement | null) => {
+    const nav = desktopNavRef.current;
+    if (!nav || !el) return;
+    const navBox = nav.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    const x = box.left - navBox.left;
+    const y = box.top - navBox.top;
+    const isFirst = !positioned.current;
+    positioned.current = true;
+    setRubber((prev) => ({
+      x,
+      y,
+      w: box.width,
+      h: box.height,
+      visible: true,
+      instant: isFirst,
+      dir: x >= prev.x ? "right" : "left",
+    }));
+  };
+
+  const hideRubber = () => setRubber((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+
+  useEffect(() => {
+    if (!rubber.instant) return;
+    const id = requestAnimationFrame(() => setRubber((prev) => (prev.instant ? { ...prev, instant: false } : prev)));
+    return () => cancelAnimationFrame(id);
+  }, [rubber.instant]);
+
+  useEffect(() => {
+    const onResize = () => hideRubber();
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -119,6 +156,7 @@ export function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setOpenMenu(null);
+    hideRubber();
   }, [pathname]);
 
   const activeMenu = MENUS.find((m) => m.key === openMenu);
@@ -134,7 +172,7 @@ export function Navbar() {
         borderBottom: `1px solid ${C.border}`,
         overflow: "visible",
       }}
-      onMouseLeave={() => setOpenMenu(null)}
+      onMouseLeave={() => { setOpenMenu(null); hideRubber(); }}
     >
       {/* Main bar */}
       <div className="sx-container" style={{ height: "64px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -160,7 +198,17 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav (>= 1024px) */}
-        <nav className="sx-desktop-nav">
+        <nav
+          className="sx-desktop-nav"
+          ref={desktopNavRef}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hideRubber(); }}
+        >
+          <span
+            aria-hidden="true"
+            className={`sx-nav-rubber${rubber.visible ? " visible" : ""}${rubber.instant ? " instant" : ""}`}
+            data-dir={rubber.dir}
+            style={{ transform: `translate3d(${rubber.x}px, ${rubber.y}px, 0)`, width: `${rubber.w}px`, height: `${rubber.h}px` }}
+          />
           {MENUS.map((menu) => {
             const isOpen = openMenu === menu.key;
             const isActive = pathname.startsWith(menu.basePath);
@@ -169,20 +217,19 @@ export function Navbar() {
                 key={menu.key}
                 href={menu.basePath}
                 className="sx-nav-link"
+                data-active={isOpen || isActive ? "" : undefined}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "5px",
                   padding: "6px 12px",
-                  background: isOpen ? "rgba(77,124,255,0.1)" : "transparent",
-                  borderRadius: "3px",
+                  borderRadius: "6px",
                   fontSize: "14px", fontWeight: 400,
-                  color: isOpen || isActive ? C.text : C.textMuted,
-                  transition: "color 0.15s, background 0.15s",
                 }}
-                onMouseEnter={() => setOpenMenu(menu.key)}
+                onMouseEnter={(e) => { setOpenMenu(menu.key); moveRubber(e.currentTarget); }}
+                onFocus={(e) => moveRubber(e.currentTarget)}
                 onClick={() => setOpenMenu(null)}
               >
                 {menu.label}
-                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style={{ transform: isOpen ? "rotate(180deg)" : "none" }}>
                   <path d="M2 4.5L6 8L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
@@ -194,18 +241,23 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className="sx-nav-link"
+              data-active={pathname.startsWith(link.href) ? "" : undefined}
               style={{
                 padding: "6px 12px", fontSize: "14px", fontWeight: 400,
-                color: pathname.startsWith(link.href) ? C.text : C.textMuted,
-                borderRadius: "3px", transition: "color 0.15s",
+                borderRadius: "6px",
               }}
-              onMouseEnter={() => setOpenMenu(null)}
+              onMouseEnter={(e) => { setOpenMenu(null); moveRubber(e.currentTarget); }}
+              onFocus={(e) => moveRubber(e.currentTarget)}
             >
               {link.label}
             </Link>
           ))}
 
-          <span style={{ marginLeft: "6px", display: "inline-flex", alignItems: "center" }}>
+          <span
+            style={{ marginLeft: "6px", display: "inline-flex", alignItems: "center" }}
+            onMouseEnter={hideRubber}
+            onFocus={hideRubber}
+          >
             <ThemeToggle />
           </span>
         </nav>
