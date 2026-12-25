@@ -19,6 +19,7 @@ export { Navbar } from "./components/Navbar";
 export { Footer } from "./components/Footer";
 export { JsonLd } from "./components/JsonLd";
 export { default as BubbleBackground } from "./components/BubbleBackground";
+export { FluxLinesBackground } from "./components/FluxLinesBackground";
 export { FloatingBubbles } from "./components/ui/FloatingBubbles";
 
 // homepages (app-specific entry points; both live here, each app imports one)

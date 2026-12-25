@@ -37,18 +37,25 @@
   background: var(--sx-bg-raised);
 }
 
-.sx-home-trust-visual img {
+.sx-home-trust-visual svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   filter: grayscale(1) contrast(1.1);
   transition: filter 0.8s cubic-bezier(0.2, 0, 0.2, 1), transform 1.5s cubic-bezier(0.2, 0, 0.2, 1);
   transform: scale(1.05);
 }
 
-.sx-home-trust-visual:hover img {
+.sx-home-trust-visual:hover svg {
   filter: grayscale(0) contrast(1);
   transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-home-trust-visual svg {
+    transition: none;
+    transform: none;
+  }
 }
 
 .sx-home-trust-caption {

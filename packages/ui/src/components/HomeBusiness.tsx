@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { C, eyebrow, sectionHeading } from "../lib/theme";
 import { PrimaryLink, ArrowRight } from "./ui/PrimaryLink";
@@ -75,24 +74,20 @@ const styles = `
     border-color: rgba(77,124,255,0.25);
     box-shadow: 18px 20px 0 var(--sx-bg-raised), 0 18px 42px rgba(23,47,94,0.12);
   }
-  .sx-home-business .sx-home-feature-business:focus-visible {
-    outline: 2px solid ${C.blue};
-    outline-offset: 6px;
-  }
-  .sx-home-business .hx-hero-systems-image {
-    object-fit: cover;
-    filter: grayscale(0.82) saturate(0.62) blur(2.5px);
+  .sx-home-business .hx-hero-systems-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: grayscale(0.82) saturate(0.62);
     transform: scale(1.025);
     transition: filter 420ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .sx-home-business .sx-home-feature-business:hover .hx-hero-systems-image,
-  .sx-home-business .sx-home-feature-business:focus-visible .hx-hero-systems-image,
-  .sx-home-business .sx-home-feature-business:focus-within .hx-hero-systems-image {
-    filter: grayscale(0) saturate(1) blur(0);
+  .sx-home-business .sx-home-feature-business:hover .hx-hero-systems-art {
+    filter: grayscale(0) saturate(1);
     transform: scale(1);
   }
   @media (hover: none), (pointer: coarse) {
-    .sx-home-business .hx-hero-systems-image { filter: none; transform: none; }
+    .sx-home-business .hx-hero-systems-art { filter: none; transform: none; }
   }
   .sx-home-business .hx-section-intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 42px; }
   .sx-home-business .hx-section-intro h2 { max-width: 620px; }
@@ -341,14 +336,13 @@ const styles = `
   }
   .sx-home-business .hx-area-art::before { width: 180px; height: 180px; transform: translate(36%, -18%); }
   .sx-home-business .hx-area-art::after { width: 260px; height: 260px; transform: translate(-28%, 40%); }
-  .sx-home-business .hx-area-photo {
+  .sx-home-business .hx-area-vector {
     position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-    object-fit: cover; object-position: center;
-    filter: grayscale(0.94) saturate(0.52) blur(2.5px);
+    filter: grayscale(0.94) saturate(0.52);
     transition: filter 420ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .sx-home-business .hx-area-card:hover .hx-area-photo,
-  .sx-home-business .hx-area-card:focus-within .hx-area-photo { filter: grayscale(0) saturate(1) blur(0); transform: scale(1.035); }
+  .sx-home-business .hx-area-card:hover .hx-area-vector,
+  .sx-home-business .hx-area-card:focus-within .hx-area-vector { filter: grayscale(0) saturate(1); transform: scale(1.035); }
   .sx-home-business .hx-area-card:hover .hx-area-art::before,
   .sx-home-business .hx-area-card:focus-within .hx-area-art::before { border-color: rgba(77,124,255,0.26); transform: translate(31%, -14%) scale(1.04); }
   .sx-home-business .hx-area-card:hover .hx-area-art::after,
@@ -361,7 +355,7 @@ const styles = `
   .sx-home-business .hx-area-card:focus-within .hx-area-arrow { transform: translate(3px, -3px); }
   .sx-home-business .hx-area-description { margin: 7px 0 0; color: ${C.textMuted}; font-size: 13px; line-height: 1.55; }
   @media (hover: none), (pointer: coarse) {
-    .sx-home-business .hx-area-photo { filter: none; }
+    .sx-home-business .hx-area-vector { filter: none; }
   }
   @media (max-width: 900px) {
     .sx-home-business .sx-home-hero-layout { gap: 36px; }
@@ -450,9 +444,9 @@ const styles = `
     .sx-home-business .hx-cta-layout { display: flex; align-items: start; flex-direction: column; gap: 26px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sx-home-business .hx-hero-systems-image { transition: none; }
+    .sx-home-business .hx-hero-systems-art { transition: none; }
     .sx-home-business .hx-area-card,
-    .sx-home-business .hx-area-photo,
+    .sx-home-business .hx-area-vector,
     .sx-home-business .hx-trust-feature img,
     .sx-home-business .hx-trust-item img,
     .sx-home-business .hx-area-art::before,
@@ -460,8 +454,8 @@ const styles = `
     .sx-home-business .hx-area-arrow { transition: none; }
     .sx-home-business .hx-area-card:hover,
     .sx-home-business .hx-area-card:focus-within,
-    .sx-home-business .hx-area-card:hover .hx-area-photo,
-    .sx-home-business .hx-area-card:focus-within .hx-area-photo { transform: none; }
+    .sx-home-business .hx-area-card:hover .hx-area-vector,
+    .sx-home-business .hx-area-card:focus-within .hx-area-vector { transform: none; }
     .sx-home-business .hx-trust-feature:hover img,
     .sx-home-business .hx-trust-feature:focus-visible img,
     .sx-home-business .hx-trust-item:hover img,
@@ -483,8 +477,6 @@ const TRUST = [
   { title: "Transparent", body: "Clear scope, clear pricing, and clear communication throughout." },
 ];
 
-const TRUST_IMAGES = ["/business/digital.jpg", "/business/sales.jpg", "/business/operations.jpg"] as const;
-
 const STEPS = [
   { title: "Discovery", body: "We learn your goals, constraints, and where the friction really is." },
   { title: "Plan", body: "A clear, scoped plan — deliverables, timeline, and a transparent price." },
@@ -499,6 +491,133 @@ const BUSINESS_AREAS = [
   { title: "Marketing", description: "Turn a strong offer into a story people remember.", href: "/contact", image: "marketing" },
   { title: "Career", description: "Help people take their next confident step.", href: "/services/career-services", image: "career" },
 ] as const;
+
+function AreaVector({ kind }: { kind: string }) {
+  const common = {
+    className: "hx-area-vector",
+    viewBox: "0 0 320 220",
+    preserveAspectRatio: "xMidYMid slice",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg",
+    "aria-hidden": true as const,
+  };
+  const blue = "#3B82F6";
+  const blueSoft = "#8AB4FF";
+  const line = "rgba(94,120,161,0.32)";
+  const panel = "rgba(255,255,255,0.55)";
+
+  if (kind === "technology") {
+    return (
+      <svg {...common}>
+        <defs>
+          <linearGradient id={`hx-area-${kind}-core`} x1="120" y1="62" x2="200" y2="148" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#D9E8FF" /><stop offset="1" stopColor="#9CC0FF" />
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="110" r="92" stroke={line} strokeDasharray="3 7" />
+        <circle cx="160" cy="110" r="66" stroke="rgba(94,120,161,0.2)" />
+        <path d="M160 18v44M160 158v44M68 110h44M208 110h44M96 46l30 30M194 144l30 30M224 46l-30 30M126 144l-30 30" stroke={blueSoft} strokeOpacity=".65" />
+        <circle cx="160" cy="26" r="4" fill={blue} /><circle cx="160" cy="194" r="4" fill={blue} />
+        <circle cx="76" cy="110" r="4" fill={blue} /><circle cx="244" cy="110" r="4" fill={blue} />
+        <rect x="118" y="68" width="84" height="84" rx="12" fill={`url(#hx-area-${kind}-core)`} stroke={blue} strokeOpacity=".7" />
+        <rect x="136" y="86" width="48" height="48" rx="6" fill={panel} stroke={blue} strokeOpacity=".55" />
+        <path d="M148 110h24M160 98v24" stroke={blue} strokeOpacity=".75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "digital") {
+    return (
+      <svg {...common}>
+        <defs>
+          <linearGradient id={`hx-area-${kind}-screen`} x1="60" y1="48" x2="230" y2="172" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#EAF2FF" /><stop offset="1" stopColor="#BBD4FF" />
+          </linearGradient>
+        </defs>
+        <rect x="48" y="36" width="206" height="140" rx="9" fill={`url(#hx-area-${kind}-screen)`} stroke={blue} strokeOpacity=".55" />
+        <path d="M48 58h206" stroke={blue} strokeOpacity=".45" />
+        <circle cx="61" cy="47" r="2.5" fill={blue} /><circle cx="70" cy="47" r="2.5" fill={blueSoft} /><circle cx="79" cy="47" r="2.5" fill={line} />
+        <rect x="62" y="72" width="54" height="86" rx="4" fill={panel} stroke={line} />
+        <path d="M72 88h34M72 100h26M72 112h34" stroke={blueSoft} strokeOpacity=".7" strokeLinecap="round" />
+        <rect x="128" y="72" width="66" height="32" rx="4" fill={panel} stroke={blue} strokeOpacity=".4" />
+        <path d="M128 116h66M128 130h48M128 144h58" stroke={line} strokeLinecap="round" />
+        <rect x="216" y="86" width="48" height="92" rx="8" fill="#F3F8FF" stroke={blue} strokeOpacity=".8" />
+        <path d="M232 94h16" stroke={blueSoft} strokeLinecap="round" />
+        <rect x="223" y="104" width="34" height="24" rx="3" fill="#CFE0FF" />
+        <path d="M223 138h34M223 148h22M223 158h28" stroke={blue} strokeOpacity=".5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "sales") {
+    return (
+      <svg {...common}>
+        <defs>
+          <linearGradient id={`hx-area-${kind}-bars`} x1="80" y1="70" x2="240" y2="180" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#4D8CFF" /><stop offset="1" stopColor="#A9C8FF" />
+          </linearGradient>
+        </defs>
+        <path d="M52 180h216" stroke={line} />
+        <path d="M52 142h216M52 104h216" stroke="rgba(94,120,161,0.16)" strokeDasharray="3 6" />
+        <rect x="74" y="134" width="36" height="46" rx="4" fill={`url(#hx-area-${kind}-bars)`} fillOpacity=".55" stroke={blue} strokeOpacity=".5" />
+        <rect x="130" y="108" width="36" height="72" rx="4" fill={`url(#hx-area-${kind}-bars)`} fillOpacity=".75" stroke={blue} strokeOpacity=".6" />
+        <rect x="186" y="76" width="36" height="104" rx="4" fill={`url(#hx-area-${kind}-bars)`} stroke={blue} strokeOpacity=".8" />
+        <path d="M78 126 132 96l58-34" stroke={blue} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m178 62 14 0 0 14" stroke={blue} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="132" cy="96" r="3.5" fill="#fff" stroke={blue} />
+      </svg>
+    );
+  }
+  if (kind === "operations") {
+    return (
+      <svg {...common}>
+        <circle cx="160" cy="110" r="80" stroke="rgba(94,120,161,0.22)" strokeDasharray="3 7" />
+        <path d="M84 110h44M192 110h44" stroke={blue} strokeOpacity=".65" strokeWidth="1.5" />
+        <path d="m122 105 7 5-7 5M230 105l7 5-7 5" stroke={blue} strokeOpacity=".8" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="42" y="82" width="42" height="56" rx="8" fill={panel} stroke={blue} strokeOpacity=".55" />
+        <rect x="128" y="70" width="64" height="80" rx="10" fill="#E6F0FF" stroke={blue} strokeOpacity=".8" />
+        <rect x="236" y="82" width="42" height="56" rx="8" fill={panel} stroke={blue} strokeOpacity=".55" />
+        <path d="M54 98h18M54 110h18M54 122h12M140 92h40M140 106h40M140 120h26M248 98h18M248 110h18M248 122h12" stroke={blueSoft} strokeOpacity=".85" strokeLinecap="round" />
+        <circle cx="160" cy="54" r="4" fill={blue} /><circle cx="160" cy="166" r="4" fill={blueSoft} />
+      </svg>
+    );
+  }
+  if (kind === "marketing") {
+    return (
+      <svg {...common}>
+        <defs>
+          <radialGradient id={`hx-area-${kind}-pulse`} cx="0" cy="0" r="1" gradientTransform="translate(96 110) scale(130)" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#4D8CFF" stopOpacity=".3" /><stop offset="1" stopColor="#4D8CFF" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="96" cy="110" r="130" fill={`url(#hx-area-${kind}-pulse)`} />
+        <circle cx="96" cy="110" r="26" fill="#E6F0FF" stroke={blue} strokeOpacity=".75" />
+        <circle cx="96" cy="110" r="7" fill={blue} />
+        <path d="M140 72a54 54 0 0 1 0 76M162 52a84 84 0 0 1 0 116M184 32a114 114 0 0 1 0 156" stroke={blue} strokeOpacity=".55" strokeLinecap="round" />
+        <path d="M228 84v92" stroke={line} />
+        <rect x="238" y="140" width="16" height="36" rx="3" fill="#BCD6FF" stroke={blue} strokeOpacity=".5" />
+        <rect x="260" y="118" width="16" height="58" rx="3" fill="#8AB4FF" stroke={blue} strokeOpacity=".6" />
+        <rect x="282" y="96" width="16" height="80" rx="3" fill="#4D8CFF" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <defs>
+        <linearGradient id={`hx-area-${kind}-path`} x1="60" y1="170" x2="260" y2="50" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#8AB4FF" /><stop offset="1" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <path d="M52 174h216M52 174V50" stroke={line} />
+      <path d="M52 174h216" stroke="rgba(94,120,161,0.16)" strokeDasharray="3 6" />
+      <path d="M76 152 132 126l56-28 60-36" stroke={`url(#hx-area-${kind}-path)`} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="76" cy="152" r="6" fill="#fff" stroke={blue} strokeWidth="2" />
+      <circle cx="132" cy="126" r="6" fill="#fff" stroke={blue} strokeWidth="2" />
+      <circle cx="188" cy="98" r="6" fill="#fff" stroke={blue} strokeWidth="2" />
+      <circle cx="248" cy="62" r="10" fill="#D9E8FF" stroke={blue} strokeWidth="2" />
+      <path d="m244 62 3 3 5-6" stroke={blue} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M76 152v22M132 126v48M188 98v76" stroke="rgba(94,120,161,0.2)" strokeDasharray="3 5" />
+    </svg>
+  );
+}
 
 const sectionPad = { padding: "clamp(64px, 8vw, 92px) 0", borderBottom: `1px solid ${C.border}` } as const;
 const cardLabel = { fontSize: "17px", fontWeight: 600, color: C.text, marginBottom: "10px", letterSpacing: "-0.02em" } as const;
@@ -531,16 +650,42 @@ export function HomeBusiness() {
             className="sx-home-feature sx-home-feature-business"
             role="img"
             aria-label="Solvrex business systems"
-            tabIndex={0}
           >
-            <Image
-              className="hx-hero-systems-image"
-              src="/business/hero-systems.jpg"
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 768px) 78vw, 380px"
-            />
+            <svg className="hx-hero-systems-art" viewBox="0 0 400 455" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="hx-hero-systems-glow" cx="0" cy="0" r="1" gradientTransform="translate(200 228) scale(185)" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#4D8CFF" stopOpacity=".28" /><stop offset="1" stopColor="#4D8CFF" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="hx-hero-systems-panel" x1="112" y1="120" x2="288" y2="330" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FFFFFF" stopOpacity=".72" /><stop offset="1" stopColor="#8AB4FF" stopOpacity=".2" />
+                </linearGradient>
+                <linearGradient id="hx-hero-systems-orb" x1="140" y1="140" x2="270" y2="310" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#D9E8FF" /><stop offset=".45" stopColor="#4D8CFF" /><stop offset="1" stopColor="#1460E8" />
+                </linearGradient>
+              </defs>
+              <circle cx="200" cy="228" r="185" fill="url(#hx-hero-systems-glow)" />
+              <circle cx="200" cy="228" r="154" stroke="#5E8FFF" strokeOpacity=".24" />
+              <circle cx="200" cy="228" r="154" stroke="#5E8FFF" strokeOpacity=".22" strokeDasharray="2 9" />
+              <circle cx="200" cy="228" r="116" stroke="#5E8FFF" strokeOpacity=".2" />
+              <path d="M200 74v28M200 354v28M46 228h28M326 228h28" stroke="#5E8FFF" strokeOpacity=".45" strokeLinecap="round" />
+              <circle cx="200" cy="74" r="4" fill="#2563EB" /><circle cx="326" cy="228" r="4" fill="#2563EB" />
+              <circle cx="74" cy="228" r="4" fill="#8AB4FF" /><circle cx="200" cy="382" r="4" fill="#8AB4FF" />
+              <path d="m214 118 84-48v182l-84 48V118Z" fill="url(#hx-hero-systems-panel)" stroke="#7BA4F5" strokeOpacity=".6" />
+              <path d="m130 156 84-38v182l-84-38V156Z" fill="url(#hx-hero-systems-panel)" fillOpacity=".7" stroke="#7BA4F5" strokeOpacity=".5" />
+              <path d="m214 118 84-48M130 156l84-38m0 0 84-48M214 118v182M130 156v182" stroke="#FFFFFF" strokeOpacity=".72" />
+              <circle cx="200" cy="228" r="72" fill="url(#hx-hero-systems-orb)" stroke="#276BEF" strokeWidth="1.5" />
+              <circle cx="200" cy="228" r="69" stroke="#FFFFFF" strokeOpacity=".45" />
+              <path d="M166 195c8-13 21-21 36-22" stroke="#FFFFFF" strokeOpacity=".8" strokeWidth="3.5" strokeLinecap="round" />
+              <rect x="106" y="186" width="188" height="128" rx="9" fill="#FFFFFF" fillOpacity=".82" stroke="#7BA4F5" strokeOpacity=".72" />
+              <path d="M106 209h188" stroke="#BDD3F8" />
+              <circle cx="120" cy="197.5" r="2.5" fill="#4D8CFF" /><circle cx="129" cy="197.5" r="2.5" fill="#8AB4FF" /><circle cx="138" cy="197.5" r="2.5" fill="#BDD3F8" />
+              <path d="M124 228h48M124 240h34M124 252h56" stroke="#5E8FFF" strokeOpacity=".55" strokeLinecap="round" />
+              <rect x="218" y="226" width="14" height="36" rx="2" fill="#8AB4FF" />
+              <rect x="238" y="214" width="14" height="48" rx="2" fill="#4D8CFF" />
+              <rect x="258" y="234" width="14" height="28" rx="2" fill="#BDD3F8" />
+              <path d="M218 278h54" stroke="#7BA4F5" strokeOpacity=".5" strokeLinecap="round" />
+              <path d="m120 296 80 36 94-54" stroke="#FFFFFF" strokeOpacity=".65" strokeWidth="1.5" />
+            </svg>
           </div>
         </div>
       </section>
@@ -558,15 +703,7 @@ export function HomeBusiness() {
             {BUSINESS_AREAS.map((area) => (
               <Link key={area.title} href={area.href} className="hx-area-card">
                 <div className="hx-area-art">
-                  <Image
-                    className="hx-area-photo"
-                    src={`/business/${area.image}.jpg?v=20261029`}
-                    alt=""
-                    width={640}
-                    height={420}
-                    sizes="(max-width: 620px) 46vw, (max-width: 900px) 44vw, 30vw"
-                    aria-hidden="true"
-                  />
+                  <AreaVector kind={area.image} />
                 </div>
                 <div className="hx-area-copy">
                   <div className="hx-area-title-row">
@@ -592,13 +729,37 @@ export function HomeBusiness() {
                 </div>
 
                 <div className="sx-home-trust-visual">
-                  <Image
-                    src="/business/technology.jpg"
-                    alt="Solvrex team working"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority
-                  />
+                  <svg viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="hx-trust-sky" x1="40" y1="0" x2="440" y2="600" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#F4F8FF" /><stop offset="1" stopColor="#D5E2F5" />
+                      </linearGradient>
+                      <linearGradient id="hx-trust-panel" x1="90" y1="120" x2="390" y2="520" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#FFFFFF" stopOpacity=".82" /><stop offset=".6" stopColor="#DCE8FA" stopOpacity=".72" /><stop offset="1" stopColor="#AFC9F0" stopOpacity=".62" />
+                      </linearGradient>
+                      <radialGradient id="hx-trust-orb" cx="0" cy="0" r="1" gradientTransform="translate(340 170) scale(130)" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#4D8CFF" stopOpacity=".55" /><stop offset="1" stopColor="#4D8CFF" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect width="480" height="600" fill="url(#hx-trust-sky)" />
+                    <circle cx="340" cy="170" r="130" fill="url(#hx-trust-orb)" />
+                    <circle cx="340" cy="170" r="96" stroke="#5E8FFF" strokeOpacity=".28" />
+                    <circle cx="340" cy="170" r="96" stroke="#5E8FFF" strokeOpacity=".24" strokeDasharray="2 9" />
+                    <path d="M0 120h480M0 240h480M0 360h480M0 480h480M120 0v600M240 0v600M360 0v600" stroke="#8AA8D8" strokeOpacity=".14" />
+                    <path d="M56 600V236c0-96 62-158 164-164 102 6 164 68 164 164v364h-64V240c0-62-38-100-100-104-62 4-100 42-100 104v360H56Z" fill="#B9CEEB" fillOpacity=".7" />
+                    <path d="M72 600V240c0-86 54-140 148-146 94 6 148 60 148 146v360h-48V242c0-56-36-90-100-94-64 4-100 38-100 94v358H72Z" fill="url(#hx-trust-panel)" stroke="#FFFFFF" strokeOpacity=".72" />
+                    <path d="M72 600V240c0-86 54-140 148-146" stroke="#FFFFFF" strokeOpacity=".85" strokeWidth="2" />
+                    <path d="m150 178 180 108v314H150V178Z" fill="#4D8CFF" fillOpacity=".08" />
+                    <path d="M132 336 218 286l68 38 78-62" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="132" cy="336" r="9" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+                    <circle cx="218" cy="286" r="9" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+                    <circle cx="286" cy="324" r="9" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+                    <circle cx="364" cy="262" r="13" fill="#D9E8FF" stroke="#2563EB" strokeWidth="2" />
+                    <path d="m359 262 4 4 6-7" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M132 336v70M218 286v120M286 324v82" stroke="#5E8FFF" strokeOpacity=".28" strokeDasharray="3 6" />
+                    <path d="M0 440 480 376v224H0V440Z" fill="#E7EFFA" fillOpacity=".5" />
+                    <path d="m0 440 480-64" stroke="#FFFFFF" strokeOpacity=".6" />
+                  </svg>
                   <div className="sx-home-trust-caption">
                     <span>Our Approach</span>
                     <strong>People who move work forward.</strong>
